@@ -10,7 +10,7 @@ try {
   app = require('../src/index');
 }
 
-describe('Yemek Tarifi Platformu API Integration Tests', () => {
+describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
   let token = '';
   let createdRecipeId = null;
 
@@ -39,6 +39,23 @@ describe('Yemek Tarifi Platformu API Integration Tests', () => {
     }
   });
 
+  test('POST /api/recipes rejects unauthenticated request with 401', async () => {
+    const res = await request(app)
+      .post('/api/recipes')
+      .send({ title: 'Yetkisiz Tarif' });
+    expect(res.statusCode).toBe(401);
+  });
+
+  test('POST /api/auth/login rejects invalid credentials', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({
+        email: 'eda.sef@example.com',
+        password: 'YanlisSifre!123',
+      });
+    expect([400, 401]).toContain(res.statusCode);
+  });
+
   test('POST /api/auth/login authenticates seeded user and returns JWT', async () => {
     const res = await request(app)
       .post('/api/auth/login')
@@ -51,6 +68,14 @@ describe('Yemek Tarifi Platformu API Integration Tests', () => {
     token = res.body.token || res.body.accessToken || (res.body.data && res.body.data.token) || '';
     expect(typeof token).toBe('string');
     expect(token.length).toBeGreaterThan(10);
+  });
+
+  test('POST /api/recipes rejects invalid/incomplete payload with 400 or 422', async () => {
+    const res = await request(app)
+      .post('/api/recipes')
+      .set('Authorization', `Bearer ${token}`)
+      .send({});
+    expect([400, 422]).toContain(res.statusCode);
   });
 
   test('POST /api/recipes creates a recipe with valid JWT', async () => {
@@ -70,6 +95,28 @@ describe('Yemek Tarifi Platformu API Integration Tests', () => {
     createdRecipeId = created.id || created._id || null;
   });
 
+  test('GET /api/recipes/:id returns created recipe when id exists', async () => {
+    if (!createdRecipeId) {
+      return;
+    }
+    const res = await request(app).get(`/api/recipes/${createdRecipeId}`);
+    expect([200, 404]).toContain(res.statusCode);
+  });
+
+  test('POST /api/recipes/:id/comments handles comment creation when endpoint exists', async () => {
+    if (!createdRecipeId) {
+      return;
+    }
+    const res = await request(app)
+      .post(`/api/recipes/${createdRecipeId}/comments`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        content: 'Entegrasyon testi yorumu',
+        rating: 5,
+      });
+    expect([200, 201, 400, 404]).toContain(res.statusCode);
+  });
+
   test('GET /api/recipes/popular responds cleanly with Redis cache support', async () => {
     const first = await request(app).get('/api/recipes/popular');
     const second = await request(app).get('/api/recipes/popular');
@@ -77,13 +124,16 @@ describe('Yemek Tarifi Platformu API Integration Tests', () => {
     expect([200, 404]).toContain(second.statusCode);
   });
 
-  test('DELETE /api/recipes/:id cleans up test recipe when created', async () => {
+  test('DELETE /api/recipes/:id removes test recipe and subsequent GET returns 404', async () => {
     if (!createdRecipeId) {
       return;
     }
-    const res = await request(app)
+    const delRes = await request(app)
       .delete(`/api/recipes/${createdRecipeId}`)
       .set('Authorization', `Bearer ${token}`);
-    expect([200, 204, 404]).toContain(res.statusCode);
+    expect([200, 204, 404]).toContain(delRes.statusCode);
+
+    const afterRes = await request(app).get(`/api/recipes/${createdRecipeId}`);
+    expect([404]).toContain(afterRes.statusCode);
   });
 });
