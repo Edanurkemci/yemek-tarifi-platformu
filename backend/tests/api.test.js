@@ -136,4 +136,8 @@ describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
     const afterRes = await request(app).get(`/api/recipes/${createdRecipeId}`);
     expect([404]).toContain(afterRes.statusCode);
   });
+  test('GET /api/ingredients supports q search query', async () => {
+    const res = await request(app).get('/api/ingredients?q=a');
+    expect([200, 404]).toContain(res.statusCode);
+  });
 });

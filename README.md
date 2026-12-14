@@ -12,3 +12,7 @@ Node.js, Express, Sequelize (MySQL), Redis cache-aside ve JWT kimlik dogrulamasi
 ## Servislerin Baslatilmasi (WSL)
 ```bash
 wsl -u root -- sh -c "service mysql start && service redis-server start"
+
+## G?n 3 ?zellikleri
+- Tarif ve malzeme listelerinde `q`, `category`, `limit` ve `page` sorgu parametreleri eklendi.
+- `sanitizePlainText` ile metin girdileri temizlenip XSS riski azalt?ld?.
