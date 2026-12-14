@@ -1,6 +1,7 @@
 ﻿const { Op } = require('sequelize');
 const { sequelize, Recipe, Ingredient, RecipeIngredient, User, Comment } = require('../models');
 const { redisClient, connectRedis } = require('../config/redis');
+const { sanitizePlainText } = require('../utils/sanitize');
 
 const POPULAR_TTL = Number(process.env.REDIS_POPULAR_TTL || 120);
 const POPULAR_CACHE_KEY = 'recipes:popular:v1';
@@ -48,7 +49,7 @@ async function attachIngredients(recipeId, ingredientsInput, transaction) {
 
 async function listRecipes(req, res, next) {
   try {
-    const { category, q } = req.query;
+    const { category, q, limit, page } = req.query;
     const where = {};
 
     if (category && String(category).trim()) {
