@@ -144,4 +144,12 @@ describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
     const res = await request(app).get('/api/recipes?limit=2&page=1');
     expect([200, 404]).toContain(res.statusCode);
   });
+  test('GET /api/recipes/:id returns commentCount metadata on detail', async () => {
+    const listRes = await request(app).get('/api/recipes?limit=1&page=1');
+    const items = Array.isArray(listRes.body?.recipes) ? listRes.body.recipes : [];
+    if (!items.length) return;
+    const detailRes = await request(app).get('/api/recipes/' + items[0].id);
+    expect(detailRes.statusCode).toBe(200);
+    expect(typeof detailRes.body?.recipe?.commentCount).toBe('number');
+  });
 });

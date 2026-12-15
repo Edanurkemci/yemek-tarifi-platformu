@@ -177,17 +177,21 @@ async function getRecipeById(req, res, next) {
 
     await recipe.increment('viewCount', { by: 1 });
     await recipe.reload();
+    const commentsArr = Array.isArray(recipe.comments) ? recipe.comments : [];
+    const validRatings = commentsArr.map((x) => Number(x.rating)).filter((n) => Number.isFinite(n) && n > 0);
+    const averageRating = validRatings.length ? Number((validRatings.reduce((a, b) => a + b, 0) / validRatings.length).toFixed(1)) : null;
+    const payload = { ...recipe.toJSON(), commentCount: commentsArr.length, averageRating };
 
     try {
       await connectRedis();
       if (redisClient.isOpen) {
-        await redisClient.set(detailKey, JSON.stringify(recipe), { EX: POPULAR_TTL });
+        await redisClient.set(detailKey, JSON.stringify(payload), { EX: POPULAR_TTL });
       }
     } catch (redisWriteErr) {
       console.warn('Redis detail write skipped:', redisWriteErr.message);
     }
 
-    return res.json({ source: 'database', recipe });
+    return res.json({ source: 'database', recipe: payload });
   } catch (err) {
     return next(err);
   }
@@ -201,11 +205,11 @@ async function createRecipe(req, res, next) {
     const recipe = await Recipe.create(
       {
         userId: req.user.id,
-        title: title.trim(),
-        description: description.trim(),
-        instructions: instructions.trim(),
+        title: sanitizePlainText(title),
+        description: sanitizePlainText(description),
+        instructions: sanitizePlainText(instructions),
         prepTimeMinutes: Number(prepTimeMinutes) || 15,
-        category: (category || 'Genel').trim(),
+        category: sanitizePlainText(category || 'Genel') || 'Genel',
       },
       { transaction: t }
     );
