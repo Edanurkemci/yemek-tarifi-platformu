@@ -257,12 +257,12 @@ async function updateRecipe(req, res, next) {
     const { title, description, instructions, prepTimeMinutes, category, ingredients } = req.body;
     await recipe.update(
       {
-        title: title !== undefined ? title.trim() : recipe.title,
-        description: description !== undefined ? description.trim() : recipe.description,
-        instructions: instructions !== undefined ? instructions.trim() : recipe.instructions,
+        title: title !== undefined ? sanitizePlainText(title) : recipe.title,
+        description: description !== undefined ? sanitizePlainText(description) : recipe.description,
+        instructions: instructions !== undefined ? sanitizePlainText(instructions) : recipe.instructions,
         prepTimeMinutes:
           prepTimeMinutes !== undefined ? Number(prepTimeMinutes) : recipe.prepTimeMinutes,
-        category: category !== undefined ? category.trim() : recipe.category,
+        category: category !== undefined ? (sanitizePlainText(category) || recipe.category) : recipe.category,
       },
       { transaction: t }
     );
@@ -328,7 +328,7 @@ async function addComment(req, res, next) {
     const comment = await Comment.create({
       recipeId,
       userId: req.user.id,
-      body: body.trim(),
+      body: sanitizePlainText(body),
       rating: Number(rating) || 5,
     });
 

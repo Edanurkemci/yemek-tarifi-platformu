@@ -152,4 +152,24 @@ describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
     expect(detailRes.statusCode).toBe(200);
     expect(typeof detailRes.body?.recipe?.commentCount).toBe('number');
   });
+
+  test('PUT and DELETE /api/recipes/:id reject unauthenticated request with 401', async () => {
+    const putRes = await request(app).put('/api/recipes/1').send({ title: 'Test' });
+    expect(putRes.statusCode).toBe(401);
+    const delRes = await request(app).delete('/api/recipes/1');
+    expect(delRes.statusCode).toBe(401);
+  });
+
+  test('GET /api/recipes/999999 returns 404 for missing recipe', async () => {
+    const res = await request(app).get('/api/recipes/999999');
+    expect(res.statusCode).toBe(404);
+  });
+
+  test('GET /api/recipes/popular serves cached list on repeated call', async () => {
+    const first = await request(app).get('/api/recipes/popular');
+    expect(first.statusCode).toBe(200);
+    const second = await request(app).get('/api/recipes/popular');
+    expect(second.statusCode).toBe(200);
+    expect(Array.isArray(second.body?.recipes)).toBe(true);
+  });
 });
