@@ -1,20 +1,36 @@
 ﻿const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
-export async function apiRequest(path, { method = 'GET', body, token } = {}) {
+let unauthorizedHandler = null;
+
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = typeof handler === 'function' ? handler : null;
+}
+
+export async function apiRequest(path, { method = 'GET', body, token, skipAuthHandler = false } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   const authToken = token ?? localStorage.getItem('auth_token');
   if (authToken) {
     headers.Authorization = `Bearer ${authToken}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    method,
-    headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    const netErr = new Error('Sunucuya ulasilamiyor. Lutfen baglantinizi ve backend servisini kontrol edin.');
+    netErr.status = 0;
+    throw netErr;
+  }
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 401 && !skipAuthHandler && unauthorizedHandler) {
+      unauthorizedHandler();
+    }
     const message = data?.error || data?.message || `Istek hatasi (${response.status})`;
     const err = new Error(message);
     err.status = response.status;

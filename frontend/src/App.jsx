@@ -12,6 +12,26 @@ function GuestRoute({ children }) {
   return children;
 }
 
+export function ProtectedRoute({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return <p className="auth-card">Oturum kontrol ediliyor...</p>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function SessionBanner() {
+  const { sessionMessage, clearSessionMessage } = useAuth();
+  if (!sessionMessage) return null;
+  return (
+    <div className="session-banner" role="status">
+      <span>{sessionMessage}</span>
+      <button type="button" className="secondary-btn" onClick={clearSessionMessage}>
+        Kapat
+      </button>
+    </div>
+  );
+}
+
 function NavBar() {
   const { user, isAuthenticated, logout } = useAuth();
 
@@ -41,6 +61,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <NavBar />
+        <SessionBanner />
         <main className="container">
           <Routes>
             <Route path="/" element={<HomePage />} />

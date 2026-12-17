@@ -1,5 +1,5 @@
 ﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { apiRequest } from '../api/client';
+import { apiRequest, setUnauthorizedHandler } from '../api/client';
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = 'auth_token';
@@ -16,6 +16,7 @@ export function AuthProvider({ children }) {
     }
   });
   const [loading, setLoading] = useState(true);
+  const [sessionMessage, setSessionMessage] = useState('');
 
   const persistSession = useCallback((nextToken, nextUser) => {
     if (nextToken) {
@@ -32,6 +33,36 @@ export function AuthProvider({ children }) {
     setUser(nextUser || null);
   }, []);
 
+  const clearSessionMessage = useCallback(() => {
+    setSessionMessage('');
+  }, []);
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      persistSession(null, null);
+      setSessionMessage('Oturum sureniz doldu. Lutfen tekrar giris yapin.');
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [persistSession]);
+
+  useEffect(() => {
+    function handleStorage(e) {
+      if (e.key !== TOKEN_KEY && e.key !== USER_KEY) return;
+      const nextToken = localStorage.getItem(TOKEN_KEY);
+      let nextUser = null;
+      try {
+        const saved = localStorage.getItem(USER_KEY);
+        nextUser = saved ? JSON.parse(saved) : null;
+      } catch {
+        nextUser = null;
+      }
+      setToken(nextToken || null);
+      setUser(nextUser);
+    }
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
   useEffect(() => {
     let active = true;
     async function hydrate() {
@@ -40,12 +71,15 @@ export function AuthProvider({ children }) {
         return;
       }
       try {
-        const res = await apiRequest('/auth/profile', { token });
+        const res = await apiRequest('/auth/profile', { token, skipAuthHandler: true });
         if (active && res?.user) {
           persistSession(token, res.user);
         }
       } catch {
-        if (active) persistSession(null, null);
+        if (active) {
+          persistSession(null, null);
+          setSessionMessage('Oturum sureniz doldu veya gecersiz. Lutfen tekrar giris yapin.');
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -60,7 +94,9 @@ export function AuthProvider({ children }) {
     const res = await apiRequest('/auth/login', {
       method: 'POST',
       body: { email, password },
+      skipAuthHandler: true,
     });
+    setSessionMessage('');
     persistSession(res.token, res.user);
     return res.user;
   }, [persistSession]);
@@ -69,12 +105,15 @@ export function AuthProvider({ children }) {
     const res = await apiRequest('/auth/register', {
       method: 'POST',
       body: { name, email, password },
+      skipAuthHandler: true,
     });
+    setSessionMessage('');
     persistSession(res.token, res.user);
     return res.user;
   }, [persistSession]);
 
   const logout = useCallback(() => {
+    setSessionMessage('');
     persistSession(null, null);
   }, [persistSession]);
 
@@ -83,12 +122,14 @@ export function AuthProvider({ children }) {
       user,
       token,
       loading,
+      sessionMessage,
+      clearSessionMessage,
       isAuthenticated: Boolean(token && user),
       login,
       register,
       logout,
     }),
-    [user, token, loading, login, register, logout]
+    [user, token, loading, sessionMessage, clearSessionMessage, login, register, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
