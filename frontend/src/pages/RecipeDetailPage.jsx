@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +10,7 @@ export default function RecipeDetailPage() {
 
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
 
   const [commentBody, setCommentBody] = useState('');
@@ -17,8 +18,9 @@ export default function RecipeDetailPage() {
   const [commentError, setCommentError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  async function fetchDetail(activeRef) {
-    setLoading(true);
+  async function fetchDetail(activeRef, { silent = false } = {}) {
+    if (silent) setRefreshing(true);
+    else setLoading(true);
     setError('');
     try {
       const res = await apiRequest(`/recipes/${id}`);
@@ -27,7 +29,10 @@ export default function RecipeDetailPage() {
     } catch (err) {
       if (activeRef.current) setError(err.message || 'Tarif detayi yuklenemedi.');
     } finally {
-      if (activeRef.current) setLoading(false);
+      if (activeRef.current) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   }
 
@@ -52,11 +57,11 @@ export default function RecipeDetailPage() {
     try {
       await apiRequest(`/recipes/${id}/comments`, {
         method: 'POST',
-        body: { body: cleanBody, rating: Number(rating) },
+        body: JSON.stringify({ body: cleanBody, rating: Number(rating) }),
       });
       setCommentBody('');
       setRating(5);
-      await fetchDetail({ current: true });
+      await fetchDetail({ current: true }, { silent: true });
     } catch (err) {
       setCommentError(err.message || 'Yorum gonderilemedi.');
     } finally {
@@ -77,7 +82,8 @@ export default function RecipeDetailPage() {
   if (error) return <p className="error-text">{error}</p>;
   if (!recipe) return <p className="muted-text">Tarif bulunamadi.</p>;
 
-  const isOwner = Boolean(user && recipe.userId && Number(user.id) === Number(recipe.userId));
+  const ownerId = recipe.userId ?? recipe.authorId ?? recipe.author?.id;
+  const isOwner = Boolean(user?.id && ownerId && Number(user.id) === Number(ownerId));
   const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
   const comments = Array.isArray(recipe.comments) ? recipe.comments : [];
 
@@ -88,6 +94,7 @@ export default function RecipeDetailPage() {
           <Link to="/" className="back-link">← Tariflere Don</Link>
           <h1>{recipe.title}</h1>
           <p className="muted-text">
+            {recipe.author?.name ? `${recipe.author.name} • ` : ''}
             {recipe.category || 'Genel'} • {recipe.prepTimeMinutes || 0} dk •{' '}
             Puan: {recipe.averageRating ?? 'Henuz yok'} ({recipe.commentCount ?? comments.length} yorum)
           </p>
@@ -118,7 +125,7 @@ export default function RecipeDetailPage() {
       <p className="instructions-text">{recipe.instructions}</p>
 
       <section className="comments-section">
-        <h2>Yorumlar ve Puanlar</h2>
+        <h2>Yorumlar ve Puanlar {refreshing ? '(Guncelleniyor...)' : ''}</h2>
         {isAuthenticated ? (
           <form onSubmit={handleCommentSubmit} className="comment-form">
             <label>
