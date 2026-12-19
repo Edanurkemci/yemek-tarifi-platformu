@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -17,32 +17,41 @@ export default function RecipeDetailPage() {
   const [rating, setRating] = useState(5);
   const [commentError, setCommentError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
-  async function fetchDetail(activeRef, { silent = false } = {}) {
-    if (silent) setRefreshing(true);
-    else setLoading(true);
-    setError('');
-    try {
-      const res = await apiRequest(`/recipes/${id}`);
-      const data = res?.recipe || res?.data || res;
-      if (activeRef.current) setRecipe(data);
-    } catch (err) {
-      if (activeRef.current) setError(err.message || 'Tarif detayi yuklenemedi.');
-    } finally {
-      if (activeRef.current) {
-        setLoading(false);
-        setRefreshing(false);
+  const loadDetail = useCallback(
+    async ({ silent = false, signal } = {}) => {
+      if (silent) setRefreshing(true);
+      else setLoading(true);
+      setError('');
+      try {
+        const res = await apiRequest(`/recipes/${id}`);
+        if (signal?.aborted) return;
+        const data = res?.recipe || res?.data || res;
+        setRecipe(data);
+      } catch (err) {
+        if (!signal?.aborted) {
+          setError(err.message || 'Tarif detayi yuklenemedi.');
+        }
+      } finally {
+        if (!signal?.aborted) {
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
-    }
-  }
+    },
+    [id]
+  );
 
   useEffect(() => {
-    const activeRef = { current: true };
-    fetchDetail(activeRef);
+    const controller = { aborted: false };
+    setConfirmDelete(false);
+    loadDetail({ signal: controller });
     return () => {
-      activeRef.current = false;
+      controller.aborted = true;
     };
-  }, [id]);
+  }, [loadDetail]);
 
   async function handleCommentSubmit(e) {
     e.preventDefault();
@@ -57,11 +66,11 @@ export default function RecipeDetailPage() {
     try {
       await apiRequest(`/recipes/${id}/comments`, {
         method: 'POST',
-        body: JSON.stringify({ body: cleanBody, rating: Number(rating) }),
+        body: { body: cleanBody, rating: Number(rating) },
       });
       setCommentBody('');
       setRating(5);
-      await fetchDetail({ current: true }, { silent: true });
+      await loadDetail({ silent: true });
     } catch (err) {
       setCommentError(err.message || 'Yorum gonderilemedi.');
     } finally {
@@ -70,16 +79,23 @@ export default function RecipeDetailPage() {
   }
 
   async function handleDelete() {
+    if (!confirmDelete) {
+      setConfirmDelete(true);
+      return;
+    }
+    setDeleting(true);
+    setError('');
     try {
       await apiRequest(`/recipes/${id}`, { method: 'DELETE' });
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.message || 'Tarif silinemedi.');
+      setDeleting(false);
     }
   }
 
   if (loading) return <p className="info-text">Tarif detayi yukleniyor...</p>;
-  if (error) return <p className="error-text">{error}</p>;
+  if (error && !recipe) return <p className="error-text">{error}</p>;
   if (!recipe) return <p className="muted-text">Tarif bulunamadi.</p>;
 
   const ownerId = recipe.userId ?? recipe.authorId ?? recipe.author?.id;
@@ -100,12 +116,30 @@ export default function RecipeDetailPage() {
           </p>
         </div>
         {isOwner && (
-          <button type="button" className="danger-btn" onClick={handleDelete}>
-            Tarifi Sil
-          </button>
+          <div className="filter-group">
+            {confirmDelete && (
+              <button
+                type="button"
+                className="tab-btn"
+                disabled={deleting}
+                onClick={() => setConfirmDelete(false)}
+              >
+                Vazgec
+              </button>
+            )}
+            <button
+              type="button"
+              className="danger-btn"
+              disabled={deleting}
+              onClick={handleDelete}
+            >
+              {deleting ? 'Siliniyor...' : confirmDelete ? 'Evet, Sil' : 'Tarifi Sil'}
+            </button>
+          </div>
         )}
       </div>
 
+      {error && <p className="error-text">{error}</p>}
       <p className="recipe-desc">{recipe.description}</p>
 
       <h2>Malzemeler</h2>

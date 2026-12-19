@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+
+const BASE_CATEGORIES = ['Ana Yemek', 'Corba', 'Tatli', 'Salata', 'Kahvalti', 'Icecek'];
 
 export default function HomePage() {
   const { isAuthenticated } = useAuth();
@@ -12,13 +14,24 @@ export default function HomePage() {
   const [category, setCategory] = useState('all');
   const [page, setPage] = useState(1);
   const limit = 6;
+  const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const mountedRef = useRef(true);
 
   useEffect(() => {
-    let active = true;
-    async function load() {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (activeTab !== 'all') return;
+    let cancelled = false;
+
+    async function loadAll() {
       setLoading(true);
       setError('');
       try {
@@ -26,33 +39,71 @@ export default function HomePage() {
         if (search.trim()) params.set('q', search.trim());
         if (category !== 'all') params.set('category', category);
 
-        const [allRes, popRes] = await Promise.all([
-          apiRequest(`/recipes?${params.toString()}`),
-          apiRequest('/recipes/popular').catch(() => ({ recipes: [] })),
-        ]);
-        if (!active) return;
+        const res = await apiRequest(`/recipes?${params.toString()}`);
+        if (cancelled || !mountedRef.current) return;
 
-        const list = Array.isArray(allRes) ? allRes : (allRes?.recipes || allRes?.data || []);
-        const popList = Array.isArray(popRes) ? popRes : (popRes?.recipes || popRes?.data || []);
-        const serverTotal = Number(allRes?.pagination?.totalPages || allRes?.totalPages || 0);
+        const list = Array.isArray(res) ? res : (res?.recipes || res?.data || []);
+        const pagination = res?.pagination || {};
+        const serverTotal = Number(pagination.total ?? res?.total ?? 0);
+        const serverTotalPages = Number(pagination.totalPages ?? res?.totalPages ?? 0);
 
         setRecipes(list);
-        setPopularRecipes(popList);
-        setTotalPages(serverTotal > 0 ? serverTotal : Math.max(1, Math.ceil(list.length / limit)));
+        setTotalCount(serverTotal > 0 ? serverTotal : list.length);
+        if (serverTotalPages > 0) {
+          setTotalPages(serverTotalPages);
+        } else if (serverTotal > 0) {
+          setTotalPages(Math.max(1, Math.ceil(serverTotal / limit)));
+        } else {
+          setTotalPages(page > 1 && list.length === 0 ? page - 1 : 1);
+        }
       } catch (err) {
-        if (active) setError(err.message || 'Tarifler yuklenemedi.');
+        if (!cancelled && mountedRef.current) {
+          setError(err.message || 'Tarifler yuklenemedi.');
+        }
       } finally {
-        if (active) setLoading(false);
+        if (!cancelled && mountedRef.current) {
+          setLoading(false);
+        }
       }
     }
-    load();
+
+    loadAll();
     return () => {
-      active = false;
+      cancelled = true;
     };
-  }, [page, search, category]);
+  }, [activeTab, page, search, category]);
+
+  useEffect(() => {
+    if (activeTab !== 'popular') return;
+    let cancelled = false;
+
+    async function loadPopular() {
+      setLoading(true);
+      setError('');
+      try {
+        const res = await apiRequest('/recipes/popular');
+        if (cancelled || !mountedRef.current) return;
+        const popList = Array.isArray(res) ? res : (res?.recipes || res?.data || []);
+        setPopularRecipes(popList);
+      } catch (err) {
+        if (!cancelled && mountedRef.current) {
+          setError(err.message || 'Populer tarifler yuklenemedi.');
+        }
+      } finally {
+        if (!cancelled && mountedRef.current) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadPopular();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab]);
 
   const categories = useMemo(() => {
-    const set = new Set(['Ana Yemek', 'Corba', 'Tatli', 'Salata']);
+    const set = new Set(BASE_CATEGORIES);
     recipes.forEach((r) => {
       if (r?.category) set.add(r.category);
     });
@@ -60,6 +111,13 @@ export default function HomePage() {
   }, [recipes]);
 
   const visibleRecipes = activeTab === 'popular' ? popularRecipes : recipes;
+
+  function handleTabChange(nextTab) {
+    if (nextTab === activeTab) return;
+    setError('');
+    setActiveTab(nextTab);
+    if (nextTab === 'all') setPage(1);
+  }
 
   return (
     <section className="page-section">
@@ -78,14 +136,14 @@ export default function HomePage() {
           <button
             type="button"
             className={activeTab === 'all' ? 'tab-btn active' : 'tab-btn'}
-            onClick={() => setActiveTab('all')}
+            onClick={() => handleTabChange('all')}
           >
-            Tum Tarifler ({recipes.length})
+            Tum Tarifler ({totalCount})
           </button>
           <button
             type="button"
             className={activeTab === 'popular' ? 'tab-btn active' : 'tab-btn'}
-            onClick={() => setActiveTab('popular')}
+            onClick={() => handleTabChange('popular')}
           >
             En Cok Okunanlar ({popularRecipes.length})
           </button>
@@ -115,6 +173,19 @@ export default function HomePage() {
                 </option>
               ))}
             </select>
+            {(search || category !== 'all') && (
+              <button
+                type="button"
+                className="tab-btn"
+                onClick={() => {
+                  setSearch('');
+                  setCategory('all');
+                  setPage(1);
+                }}
+              >
+                Temizle
+              </button>
+            )}
           </div>
         )}
       </div>
