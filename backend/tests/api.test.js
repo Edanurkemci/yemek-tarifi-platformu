@@ -1,4 +1,4 @@
-﻿require('dotenv').config();
+require('dotenv').config();
 const request = require('supertest');
 const { sequelize } = require('../src/models');
 const { redisClient, connectRedis } = require('../src/config/redis');
