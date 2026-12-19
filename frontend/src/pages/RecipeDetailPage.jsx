@@ -206,6 +206,9 @@ export default function RecipeDetailPage() {
           </ul>
         )}
       </section>
-    </article>
-  );
+          {user && (user.role === 'admin' || user.id === ownerId) && (
+        <Link to={`/recipes/${id}/edit`}>Tarifi Duzenle</Link>
+      )}
+</article>
+);
 }

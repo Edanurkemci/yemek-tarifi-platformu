@@ -40,3 +40,19 @@ export async function apiRequest(path, { method = 'GET', body, token, skipAuthHa
 
   return data;
 }
+export async function fetchIngredients(q = '') {
+  const qs = q ? `?q=${encodeURIComponent(q)}` : '';
+  return apiRequest(`/ingredients${qs}`);
+}
+
+export async function fetchRecipeById(id) {
+  return apiRequest(`/recipes/${id}`);
+}
+
+export async function createRecipe(payload) {
+  return apiRequest('/recipes', { method: 'POST', body: payload });
+}
+
+export async function updateRecipe(id, payload) {
+  return apiRequest(`/recipes/${id}`, { method: 'PUT', body: payload });
+}

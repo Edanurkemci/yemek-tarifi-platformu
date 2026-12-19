@@ -92,6 +92,7 @@ async function getPopularRecipes(req, res, next) {
       if (redisClient.isOpen) {
         const cached = await redisClient.get(POPULAR_CACHE_KEY);
         if (cached) {
+          res.setHeader('X-Cache', 'HIT');
           return res.json({ source: 'redis-cache', recipes: JSON.parse(cached) });
         }
       }
@@ -146,6 +147,7 @@ async function getRecipeById(req, res, next) {
       if (redisClient.isOpen) {
         const cached = await redisClient.get(detailKey);
         if (cached) {
+          res.setHeader('X-Cache', 'HIT');
           return res.json({ source: 'redis-cache', recipe: JSON.parse(cached) });
         }
       }
