@@ -189,3 +189,18 @@ button:disabled {
   justify-content: space-between;
   gap: 12px;
 }
+
+/* Day 7 list, detail, pagination & comments */
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
+.tab-group, .filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.tab-btn.active { outline: 2px solid currentColor; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.recipe-card, .detail-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 1rem; }
+.recipe-meta, .recipe-footer, .comment-meta, .detail-header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.pagination-bar { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.comments-section { margin-top: 2rem; }
+.comment-form { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.comment-list, .ingredient-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.comment-item { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem; }
+.danger-btn { background: #991b1b; color: #fff; }

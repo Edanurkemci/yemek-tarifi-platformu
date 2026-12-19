@@ -2,6 +2,7 @@
 import './App.css';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import HomePage from './pages/HomePage';
+import RecipeDetailPage from './pages/RecipeDetailPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 
@@ -65,6 +66,7 @@ export default function App() {
         <main className="container">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/recipes/:id" element={<RecipeDetailPage />} />
             <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
             <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
             <Route path="*" element={<Navigate to="/" replace />} />
@@ -74,3 +76,4 @@ export default function App() {
     </AuthProvider>
   );
 }
+
