@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev_jwt_secret_change_me';
+const { getJwtSecret } = require('../config/jwt');
 
 async function authenticate(req, res, next) {
   try {
@@ -12,7 +12,7 @@ async function authenticate(req, res, next) {
       return res.status(401).json({ error: 'Yetkilendirme basligi (Bearer token) gerekli.' });
     }
 
-    const payload = jwt.verify(token, JWT_SECRET);
+    const payload = jwt.verify(token, getJwtSecret());
     const user = await User.findByPk(payload.userId, {
       attributes: ['id', 'name', 'email', 'role'],
     });

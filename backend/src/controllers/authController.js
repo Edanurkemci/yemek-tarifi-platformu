@@ -2,7 +2,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev_jwt_secret_change_me';
+const { getJwtSecret } = require('../config/jwt');
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1d';
 
 async function register(req, res, next) {
@@ -23,7 +23,7 @@ async function register(req, res, next) {
       role: 'user',
     });
 
-    const token = jwt.sign({ userId: user.id, role: user.role }, JWT_SECRET, {
+    const token = jwt.sign({ userId: user.id, role: user.role }, getJwtSecret(), {
       expiresIn: JWT_EXPIRES_IN,
     });
 
@@ -52,7 +52,7 @@ async function login(req, res, next) {
       return res.status(401).json({ error: 'E-posta veya sifre hatali.' });
     }
 
-    const token = jwt.sign({ userId: user.id, role: user.role }, JWT_SECRET, {
+    const token = jwt.sign({ userId: user.id, role: user.role }, getJwtSecret(), {
       expiresIn: JWT_EXPIRES_IN,
     });
 
