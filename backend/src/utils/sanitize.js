@@ -1,4 +1,4 @@
-﻿function sanitizePlainText(value) {
+function sanitizePlainText(value) {
   if (typeof value !== 'string') return value;
   return value
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')

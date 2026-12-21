@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../api/client';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 export default function RecipeDetailPage() {
   const { id } = useParams();
@@ -17,7 +17,8 @@ export default function RecipeDetailPage() {
   const [rating, setRating] = useState(5);
   const [commentError, setCommentError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+  const confirmDelete = confirmDeleteId === id;
   const [deleting, setDeleting] = useState(false);
 
   const loadDetail = useCallback(
@@ -46,7 +47,7 @@ export default function RecipeDetailPage() {
 
   useEffect(() => {
     const controller = { aborted: false };
-    setConfirmDelete(false);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDetail({ signal: controller });
     return () => {
       controller.aborted = true;
@@ -80,7 +81,7 @@ export default function RecipeDetailPage() {
 
   async function handleDelete() {
     if (!confirmDelete) {
-      setConfirmDelete(true);
+      setConfirmDeleteId(id);
       return;
     }
     setDeleting(true);
@@ -122,7 +123,7 @@ export default function RecipeDetailPage() {
                 type="button"
                 className="tab-btn"
                 disabled={deleting}
-                onClick={() => setConfirmDelete(false)}
+                onClick={() => setConfirmDeleteId(null)}
               >
                 Vazgec
               </button>

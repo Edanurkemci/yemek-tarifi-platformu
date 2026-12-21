@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const { body } = require('express-validator');
 const { listIngredients, createIngredient } = require('../controllers/ingredientController');
 const { authenticate, authorizeRoles } = require('../middleware/auth');

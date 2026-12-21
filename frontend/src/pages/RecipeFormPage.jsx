@@ -6,7 +6,7 @@ import {
   fetchRecipeById,
   updateRecipe,
 } from '../api/client';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 const emptyRow = () => ({ name: '', quantity: '' });
 

@@ -1,11 +1,12 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const { createClient } = require('redis');
 
 const redisClient = createClient({
   socket: {
     host: process.env.REDIS_HOST || '127.0.0.1',
     port: Number(process.env.REDIS_PORT || 6379),
-    reconnectStrategy: (retries) => Math.min(retries * 100, 2000),
+    connectTimeout: 1000,
+    reconnectStrategy: (retries) => (retries > 3 ? false : Math.min(retries * 100, 500)),
   },
   password: process.env.REDIS_PASSWORD || undefined,
 });

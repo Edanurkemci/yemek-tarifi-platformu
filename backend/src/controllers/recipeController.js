@@ -1,4 +1,4 @@
-﻿const { Op } = require('sequelize');
+const { Op } = require('sequelize');
 const { sequelize, Recipe, Ingredient, RecipeIngredient, User, Comment } = require('../models');
 const { redisClient, connectRedis } = require('../config/redis');
 const { sanitizePlainText } = require('../utils/sanitize');
@@ -78,7 +78,6 @@ async function listRecipes(req, res, next) {
       ],
       order: [['createdAt', 'DESC']],
     });
-
     return res.json({ source: 'database', recipes });
   } catch (err) {
     return next(err);
@@ -128,6 +127,7 @@ async function getPopularRecipes(req, res, next) {
       console.warn('Redis write skipped:', redisWriteErr.message);
     }
 
+    res.setHeader('X-Cache', 'MISS');
     return res.json({ source: 'database', recipes });
   } catch (err) {
     return next(err);

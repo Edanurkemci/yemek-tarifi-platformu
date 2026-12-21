@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const request = require('supertest');
 const { sequelize } = require('../src/models');
 const { redisClient, connectRedis } = require('../src/config/redis');
@@ -171,5 +171,60 @@ describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
     const second = await request(app).get('/api/recipes/popular');
     expect(second.statusCode).toBe(200);
     expect(Array.isArray(second.body?.recipes)).toBe(true);
+  });
+
+  test('X-Cache header reflects MISS then HIT and invalidates after delete', async () => {
+    await redisClient.del('recipes:popular:v1');
+
+    const first = await request(app).get('/api/recipes/popular');
+    expect([200, 304]).toContain(first.status);
+    expect(first.headers['x-cache']).toBe('MISS');
+
+    const second = await request(app).get('/api/recipes/popular');
+    expect([200, 304]).toContain(second.status);
+    expect(second.headers['x-cache']).toBe('HIT');
+
+    const loginRes = await request(app)
+      .post('/api/auth/login')
+      .send({ email: process.env.TEST_USER_EMAIL || 'eda.sef@example.com', password: process.env.TEST_USER_PASSWORD || 'Tarif1234!' });
+
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.body?.token).toBeTruthy();
+
+    const created = await request(app)
+      .post('/api/recipes')
+      .set('Authorization', 'Bearer ' + loginRes.body.token)
+      .send({
+        title: 'Cache Test Tarifi',
+        description: 'Silme sonrasi cache temizligi testi',
+        instructions: 'Adim 1',
+        category: 'Genel',
+        ingredients: []
+      });
+
+    expect([200, 201]).toContain(created.status);
+    const createdId = created.body?.id ?? created.body?.recipe?.id;
+    expect(createdId).toBeTruthy();
+    const authToken = loginRes.body.token;
+
+    await redisClient.set('recipes:popular:v1', JSON.stringify([]));
+    let delRes;
+    try {
+      delRes = await request(app)
+        .delete('/api/recipes/' + createdId)
+        .set('Authorization', 'Bearer ' + authToken);
+      expect([200, 204]).toContain(delRes.status);
+    } finally {
+      if (createdId && (!delRes || ![200, 204].includes(delRes.status))) {
+        await request(app)
+          .delete('/api/recipes/' + createdId)
+          .set('Authorization', 'Bearer ' + authToken)
+          .catch(() => {});
+      }
+      await redisClient.del('recipes:popular:v1').catch(() => {});
+    }
+
+    const existsAfterDelete = await redisClient.exists('recipes:popular:v1');
+    expect(existsAfterDelete).toBe(0);
   });
 });

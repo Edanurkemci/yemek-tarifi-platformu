@@ -1,4 +1,4 @@
-﻿function errorHandler(err, req, res, next) {
+function errorHandler(err, req, res, next) {
   console.error('API Error:', err);
 
   if (err.name === 'SequelizeUniqueConstraintError') {

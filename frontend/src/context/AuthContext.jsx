@@ -1,7 +1,7 @@
-﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { apiRequest, setUnauthorizedHandler } from '../api/client';
+import { AuthContext } from './authContextInstance';
 
-const AuthContext = createContext(null);
 const TOKEN_KEY = 'auth_token';
 const USER_KEY = 'auth_user';
 
@@ -133,12 +133,4 @@ export function AuthProvider({ children }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside AuthProvider');
-  }
-  return ctx;
 }

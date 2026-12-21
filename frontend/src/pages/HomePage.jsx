@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../api/client';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 const BASE_CATEGORIES = ['Ana Yemek', 'Corba', 'Tatli', 'Salata', 'Kahvalti', 'Icecek'];
 

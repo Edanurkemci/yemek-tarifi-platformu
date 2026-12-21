@@ -1,4 +1,4 @@
-﻿require('dotenv').config();
+require('dotenv').config();
 const bcrypt = require('bcrypt');
 const { sequelize, User, Recipe, Ingredient, RecipeIngredient, Comment } = require('./models');
 const { redisClient, connectRedis } = require('./config/redis');

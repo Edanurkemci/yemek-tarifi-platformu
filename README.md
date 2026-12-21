@@ -1,20 +1,41 @@
-﻿# Yemek Tarifi Platformu (Backend)
+# Yemek Tarifi Platformu
 
-Node.js, Express, Sequelize (MySQL), Redis cache-aside ve JWT kimlik dogrulamasi ile gelistirilmis yemek tarifi platformu backend servisi.
+Node.js/Express, Sequelize (MySQL), Redis ve React/Vite ile geliştirilmiş tam yığın yemek tarifi platformu.
 
 ## Teknolojiler
-- **Runtime & Framework:** Node.js, Express
-- **Veritabani & ORM:** MySQL, Sequelize
-- **Onbellek:** Redis
-- **Kimlik Dogrulama:** JWT (Bearer Token)
-- **Test:** Jest, Supertest
 
-## Servislerin Baslatilmasi (WSL)
-```bash
-wsl -u root -- sh -c "service mysql start && service redis-server start"
+- **Backend:** Node.js, Express, Sequelize ORM, MySQL, Redis (Cache-Aside), JWT kimlik doğrulama, Jest & Supertest
+- **Frontend:** React, Vite, React Router
+- **Güvenlik ve Kalite:** `sanitizePlainText` ile girdi temizleme, ORM parametreli sorgular, `.env` ve `node_modules/` hariç tutma
 
-## G?n 3 ?zellikleri
-- Tarif ve malzeme listelerinde `q`, `category`, `limit` ve `page` sorgu parametreleri eklendi.
-- `sanitizePlainText` ile metin girdileri temizlenip XSS riski azalt?ld?.
+## Kurulum ve Çalıştırma
 
-- **Day 4:** Added sanitizePlainText cleanup on recipe creation and commentCount / averageRating metadata on GET /api/recipes/:id, verified with Jest integration tests.
+1. Depoyu klonlayın ve bağımlılıkları yükleyin:
+   - `backend`: `npm install`
+   - `frontend`: `npm install`
+2. Ortam değişkenlerini hazırlayın:
+   - `backend/.env.example` dosyasını `backend/.env` olarak kopyalayıp MySQL ve Redis bilgilerini girin.
+   - `frontend/.env.example` dosyasını `frontend/.env` olarak kopyalayın (varsayılan API/port ayarlarını backend ile aynı tutun; teslim öncesi `PORT` tutarsızlığını kontrol edin).
+3. Veritabanı ve önbellek servislerini başlatın:
+   - MySQL'de `backend/database/schema.sql` dosyasını çalıştırın.
+   - Redis servisini ayağa kaldırın.
+4. Uygulamayı başlatın:
+   - Backend: `cd backend && npm start` (veya `npm run dev`)
+   - Frontend: `cd frontend && npm run dev`
+
+## Otomatik Testler
+
+- Backend entegrasyon testleri: `cd backend && npm test`
+- Frontend üretim derlemesi: `cd frontend && npm run build`
+
+## Örnek Kullanıcı Bilgileri
+
+- Yerel seed/test hesabı için `backend/src` ve `backend/database` altındaki auth/seed kayıtlarını kullanın; gerçek şifreleri depoya eklemeyin.
+
+## Ekran Görüntüleri
+
+Ekran görüntüleri henüz depoya eklenmedi; teslim öncesi `docs/screenshots/` altına alınıp bağlantıları eklenecektir.
+
+## Yapay Zekâ Kullanım Açıklaması
+
+Bu projenin geliştirme, test yazımı, hata ayıklama ve dokümantasyon süreçlerinde yapay zekâ destekli araçlardan yararlanılmıştır. Üretilen kod, testler ve yapılandırmalar yerel ortamda çalıştırılıp gözden geçirilerek doğrulanmıştır.

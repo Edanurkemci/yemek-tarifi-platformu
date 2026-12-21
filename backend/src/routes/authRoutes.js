@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const { body } = require('express-validator');
 const { register, login, profile } = require('../controllers/authController');
 const { authenticate } = require('../middleware/auth');
