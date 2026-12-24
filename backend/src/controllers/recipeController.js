@@ -154,6 +154,7 @@ async function getRecipeById(req, res, next) {
         const cached = await redisClient.get(detailKey);
         if (cached) {
           res.setHeader('X-Cache', 'HIT');
+          await Recipe.increment('viewCount', { by: 1, where: { id: recipeId } });
           return res.json({ source: 'redis-cache', recipe: JSON.parse(cached) });
         }
       }
