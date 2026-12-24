@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  createRecipe,
-  fetchIngredients,
-  fetchRecipeById,
-  updateRecipe,
-} from '../api/client';
+import { createRecipe, fetchIngredients, fetchRecipeById, updateRecipe } from '../api/client';
 import { useAuth } from '../context/useAuth';
 
+const CATEGORIES = ['Ana Yemek', 'Çorba', 'Tatlı', 'Salata', 'Kahvaltı', 'İçecek', 'Hamur İşi', 'Meze', 'Zeytinyağlı'];
 const emptyRow = () => ({ name: '', quantity: '' });
 
 export default function RecipeFormPage() {
@@ -20,6 +16,7 @@ export default function RecipeFormPage() {
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [instructions, setInstructions] = useState('');
+  const [prepTime, setPrepTime] = useState(30);
   const [catalog, setCatalog] = useState([]);
   const [rows, setRows] = useState([emptyRow()]);
   const [loading, setLoading] = useState(isEdit);
@@ -32,9 +29,7 @@ export default function RecipeFormPage() {
     async function load() {
       try {
         const ingRes = await fetchIngredients();
-        const list = Array.isArray(ingRes)
-          ? ingRes
-          : ingRes?.ingredients || ingRes?.data || [];
+        const list = Array.isArray(ingRes) ? ingRes : ingRes?.ingredients || ingRes?.data || [];
         if (active) setCatalog(list);
 
         if (isEdit) {
@@ -46,6 +41,7 @@ export default function RecipeFormPage() {
           setCategory(rec.category || '');
           setDescription(rec.description || '');
           setInstructions(rec.instructions || '');
+          setPrepTime(rec.prepTimeMinutes || 30);
 
           const mapped =
             Array.isArray(rec.ingredients) && rec.ingredients.length > 0
@@ -58,16 +54,11 @@ export default function RecipeFormPage() {
         }
       } catch (err) {
         if (!active) return;
-        const status = err?.status ?? err?.response?.status;
-        if (status === 401) {
+        if (err?.status === 401) {
           navigate('/login', { replace: true });
           return;
         }
-        if (status === 403) {
-          setError('Bu tarifi duzenleme yetkiniz yok.');
-          return;
-        }
-        setError(err?.message || err?.response?.data?.message || 'Form verileri yuklenemedi.');
+        setError(err?.status === 403 ? 'Bu tarifi düzenleme yetkiniz yok.' : err?.message || 'Form verileri yüklenemedi.');
       } finally {
         if (active) setLoading(false);
       }
@@ -83,10 +74,6 @@ export default function RecipeFormPage() {
     setRows((prev) => prev.map((r, i) => (i === idx ? { ...r, [field]: value } : r)));
   }
 
-  function addRow() {
-    setRows((prev) => [...prev, emptyRow()]);
-  }
-
   function removeRow(idx) {
     setRows((prev) => (prev.length === 1 ? prev : prev.filter((_, i) => i !== idx)));
   }
@@ -96,16 +83,14 @@ export default function RecipeFormPage() {
     setError('');
 
     const ingredients = rows
-      .map((r) => ({
-        name: r.name.trim(),
-        quantity: r.quantity.trim() || undefined,
-      }))
+      .map((r) => ({ name: r.name.trim(), quantity: String(r.quantity).trim() || undefined }))
       .filter((r) => r.name.length > 0);
 
     const payload = {
       title: title.trim(),
       category: category.trim() || undefined,
-      description: description.trim() || undefined,
+      description: description.trim(),
+      prepTimeMinutes: Number(prepTime),
       instructions: instructions.trim(),
       ingredients,
     };
@@ -121,75 +106,52 @@ export default function RecipeFormPage() {
         navigate(newId ? `/recipes/${newId}` : '/');
       }
     } catch (err) {
-      const status = err?.status ?? err?.response?.status;
-      if (status === 401) {
-        setError('Bu islem icin giris yapmalisiniz.');
-      } else if (status === 403) {
-        setError('Bu tarifi duzenleme veya olusturma yetkiniz yok.');
-      } else {
-        setError(
-          err?.message ||
-            err?.details?.[0]?.msg ||
-            err?.response?.data?.message ||
-            'Kayit sirasinda hata olustu.'
-        );
-      }
+      if (err?.status === 401) setError('Bu işlem için giriş yapmalısınız.');
+      else if (err?.status === 403) setError('Bu tarifi düzenleme veya oluşturma yetkiniz yok.');
+      else setError(err?.message || err?.details?.[0]?.msg || 'Kayıt sırasında hata oluştu.');
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (!user) {
-    return <p>Tarif eklemek veya duzenlemek icin lutfen giris yapin.</p>;
-  }
-
-  if (loading) {
-    return <p>Tarif bilgileri yukleniyor...</p>;
-  }
+  if (!user) return <p>Tarif eklemek veya düzenlemek için lütfen giriş yapın.</p>;
+  if (loading) return <p>Tarif bilgileri yükleniyor...</p>;
 
   return (
     <section className="recipe-form-page">
-      <h1>{isEdit ? 'Tarifi Duzenle' : 'Yeni Tarif Ekle'}</h1>
+      <h1>{isEdit ? 'Tarifi Düzenle' : 'Yeni Tarif Ekle'}</h1>
 
-      {error && <div role="alert">{error}</div>}
+      {error && <div role="alert" className="error-text">{error}</div>}
 
       <form onSubmit={handleSubmit}>
         <label>
-          Baslik
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-          />
+          Başlık
+          <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required />
         </label>
 
         <label>
           Kategori
-          <input
-            type="text"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          />
+          <select value={category} onChange={(e) => setCategory(e.target.value)} required>
+            <option value="">Seçiniz</option>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
         </label>
 
         <label>
-          Aciklama
-          <textarea
-            rows={3}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
+          Hazırlama süresi (dakika)
+          <input type="number" min="1" max="1440" value={prepTime} onChange={(e) => setPrepTime(e.target.value)} required />
         </label>
 
         <label>
-          Hazirlanis Adimlari
-          <textarea
-            rows={6}
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            required
-          />
+          Açıklama
+          <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} required />
+        </label>
+
+        <label>
+          Hazırlanış Adımları (her adımı yeni satıra yaz)
+          <textarea rows={6} value={instructions} onChange={(e) => setInstructions(e.target.value)} required />
         </label>
 
         <fieldset>
@@ -201,39 +163,20 @@ export default function RecipeFormPage() {
           </datalist>
 
           {rows.map((row, idx) => (
-            <div key={idx}>
-              <input
-                type="text"
-                list="ingredient-catalog"
-                placeholder="Malzeme adi (orn. Domates)"
-                value={row.name}
-                onChange={(e) => updateRow(idx, 'name', e.target.value)}
-              />
-
-              <input
-                type="text"
-                placeholder="Miktar (orn. 2 adet)"
-                value={row.quantity}
-                onChange={(e) => updateRow(idx, 'quantity', e.target.value)}
-              />
-
-              <button type="button" onClick={() => removeRow(idx)}>
-                Sil
-              </button>
+            <div key={idx} className="ingredient-row">
+              <input type="text" list="ingredient-catalog" placeholder="Malzeme adı (örn. Domates)" value={row.name} onChange={(e) => updateRow(idx, 'name', e.target.value)} />
+              <input type="text" placeholder="Miktar (örn. 2 adet)" value={row.quantity} onChange={(e) => updateRow(idx, 'quantity', e.target.value)} />
+              <button type="button" className="danger-btn" onClick={() => removeRow(idx)}>Sil</button>
             </div>
           ))}
-          <button type="button" onClick={addRow}>
-            Malzeme Ekle
-          </button>
+          <button type="button" className="secondary-btn" onClick={() => setRows((prev) => [...prev, emptyRow()])}>Malzeme Ekle</button>
         </fieldset>
 
         <div className="form-actions">
           <button type="submit" disabled={submitting}>
-            {submitting ? 'Kaydediliyor...' : isEdit ? 'Guncelle' : 'Yayinla'}
+            {submitting ? 'Kaydediliyor...' : isEdit ? 'Güncelle' : 'Yayınla'}
           </button>
-          <button type="button" onClick={() => navigate(-1)} disabled={submitting}>
-            Iptal
-          </button>
+          <button type="button" className="secondary-btn" onClick={() => navigate(-1)} disabled={submitting}>İptal</button>
         </div>
       </form>
     </section>

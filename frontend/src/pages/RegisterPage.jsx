@@ -14,17 +14,10 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
 
   function validateForm() {
-    const cleanName = name.trim();
     const cleanEmail = email.trim();
-    if (cleanName.length < 2) {
-      return 'Ad soyad en az 2 karakter olmalidir.';
-    }
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      return 'Gecerli bir e-posta adresi girin.';
-    }
-    if (password.length < 6) {
-      return 'Sifre en az 6 karakter olmalidir.';
-    }
+    if (name.trim().length < 2) return 'Ad soyad en az 2 karakter olmalıdır.';
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return 'Geçerli bir e-posta adresi girin.';
+    if (password.length < 6) return 'Şifre en az 6 karakter olmalıdır.';
     return '';
   }
 
@@ -45,7 +38,7 @@ export default function RegisterPage() {
       await register({ name: name.trim(), email: email.trim(), password });
       navigate('/', { replace: true });
     } catch (err) {
-      setError(err.message || 'Kayit basarisiz.');
+      setError(err.message || 'Kayıt başarısız.');
       if (Array.isArray(err.details)) {
         setFieldErrors(err.details.map((item) => item?.msg || item?.message || String(item)));
       }
@@ -56,45 +49,22 @@ export default function RegisterPage() {
 
   return (
     <section className="auth-card">
-      <h2>Kayit Ol</h2>
+      <h2>Kayıt Ol</h2>
       <form onSubmit={handleSubmit} noValidate>
         <label>
           Ad Soyad
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            autoComplete="name"
-            required
-          />
+          <input type="text" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
         </label>
         <label>
           E-posta
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-            required
-          />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
         </label>
         <label>
-          Sifre (en az 6 karakter)
-          <input
-            type={showPassword ? 'text' : 'password'}
-            value={password}
-            minLength={6}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="new-password"
-            required
-          />
+          Şifre (en az 6 karakter)
+          <input type={showPassword ? 'text' : 'password'} value={password} minLength={6} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
         </label>
-        <button
-          type="button"
-          className="secondary-btn"
-          onClick={() => setShowPassword((prev) => !prev)}
-        >
-          {showPassword ? 'Sifreyi Gizle' : 'Sifreyi Goster'}
+        <button type="button" className="secondary-btn" onClick={() => setShowPassword((prev) => !prev)}>
+          {showPassword ? 'Şifreyi Gizle' : 'Şifreyi Göster'}
         </button>
         {error && <p className="error-text">{error}</p>}
         {fieldErrors.length > 0 && (
@@ -104,11 +74,9 @@ export default function RegisterPage() {
             ))}
           </ul>
         )}
-        <button type="submit" disabled={submitting}>
-          {submitting ? 'Kaydediliyor...' : 'Kayit Ol'}
-        </button>
+        <button type="submit" disabled={submitting}>{submitting ? 'Kaydediliyor...' : 'Kayıt Ol'}</button>
       </form>
-      <p>Zaten hesabin var mi? <Link to="/login">Giris Yap</Link></p>
+      <p>Zaten hesabın var mı? <Link to="/login">Giriş Yap</Link></p>
     </section>
   );
 }

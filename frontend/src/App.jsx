@@ -28,16 +28,13 @@ function SessionBanner() {
   return (
     <div className="session-banner" role="status">
       <span>{sessionMessage}</span>
-      <button type="button" className="secondary-btn" onClick={clearSessionMessage}>
-        Kapat
-      </button>
+      <button type="button" className="secondary-btn" onClick={clearSessionMessage}>Kapat</button>
     </div>
   );
 }
 
 function NavBar() {
   const { user, isAuthenticated, logout } = useAuth();
-
   return (
     <header className="topbar">
       <Link to="/" className="brand">Yemek Tarifi</Link>
@@ -46,12 +43,12 @@ function NavBar() {
         {isAuthenticated ? (
           <>
             <span className="user-badge">{user?.name}</span>
-            <button type="button" onClick={logout}>Cikis</button>
+            <button type="button" className="secondary-btn" onClick={logout}>Çıkış</button>
           </>
         ) : (
           <>
-            <Link to="/login">Giris</Link>
-            <Link to="/register">Kayit</Link>
+            <Link to="/login">Giriş Yap</Link>
+            <Link to="/register">Kayıt Ol</Link>
           </>
         )}
       </nav>
@@ -68,16 +65,18 @@ export default function App() {
         <main className="container">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/recipes/new" element={<ProtectedRoute><RecipeFormPage /></ProtectedRoute>} />
             <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+            <Route path="/recipes/:id/edit" element={<ProtectedRoute><RecipeFormPage /></ProtectedRoute>} />
             <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
             <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
             <Route path="*" element={<Navigate to="/" replace />} />
-                  <Route path="/recipes/new" element={<RecipeFormPage />} />
-        <Route path="/recipes/:id/edit" element={<RecipeFormPage />} />
-      </Routes>
+          </Routes>
         </main>
+        <footer className="site-footer">
+          Yemek Tarifi Platformu · <a href="/images/tarifler/KAYNAKLAR.txt" target="_blank" rel="noreferrer">Fotoğraf kaynakları</a>
+        </footer>
       </BrowserRouter>
     </AuthProvider>
   );
 }
-

@@ -21,7 +21,7 @@ export async function apiRequest(path, { method = 'GET', body, token, skipAuthHa
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    const netErr = new Error('Sunucuya ulasilamiyor. Lutfen baglantinizi ve backend servisini kontrol edin.');
+    const netErr = new Error('Sunucuya ulaşılamıyor. Lütfen bağlantınızı ve backend servisini kontrol edin.');
     netErr.status = 0;
     throw netErr;
   }
@@ -31,7 +31,7 @@ export async function apiRequest(path, { method = 'GET', body, token, skipAuthHa
     if (response.status === 401 && !skipAuthHandler && unauthorizedHandler) {
       unauthorizedHandler();
     }
-    const message = data?.error || data?.message || `Istek hatasi (${response.status})`;
+    const message = data?.error || data?.message || `İstek hatası (${response.status})`;
     const err = new Error(message);
     err.status = response.status;
     err.details = data?.errors;

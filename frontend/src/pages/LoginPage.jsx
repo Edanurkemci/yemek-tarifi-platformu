@@ -20,15 +20,9 @@ export default function LoginPage() {
 
   function validateForm() {
     const cleanEmail = email.trim();
-    if (!cleanEmail) {
-      return 'Lutfen e-posta adresinizi girin.';
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      return 'Gecerli bir e-posta adresi girin.';
-    }
-    if (!password) {
-      return 'Lutfen sifrenizi girin.';
-    }
+    if (!cleanEmail) return 'Lütfen e-posta adresinizi girin.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return 'Geçerli bir e-posta adresi girin.';
+    if (!password) return 'Lütfen şifrenizi girin.';
     return '';
   }
 
@@ -49,7 +43,7 @@ export default function LoginPage() {
       await login({ email: email.trim(), password });
       navigate('/', { replace: true });
     } catch (err) {
-      setError(err.message || 'Giris basarisiz.');
+      setError(err.message || 'Giriş başarısız.');
       if (Array.isArray(err.details)) {
         setFieldErrors(err.details.map((item) => item?.msg || item?.message || String(item)));
       }
@@ -60,35 +54,19 @@ export default function LoginPage() {
 
   return (
     <section className="auth-card">
-      <h2>Giris Yap</h2>
+      <h2>Giriş Yap</h2>
       {sessionMessage && <p className="info-text">{sessionMessage}</p>}
       <form onSubmit={handleSubmit} noValidate>
         <label>
           E-posta
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-            required
-          />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
         </label>
         <label>
-          Sifre
-          <input
-            type={showPassword ? 'text' : 'password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-          />
+          Şifre
+          <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
         </label>
-        <button
-          type="button"
-          className="secondary-btn"
-          onClick={() => setShowPassword((prev) => !prev)}
-        >
-          {showPassword ? 'Sifreyi Gizle' : 'Sifreyi Goster'}
+        <button type="button" className="secondary-btn" onClick={() => setShowPassword((prev) => !prev)}>
+          {showPassword ? 'Şifreyi Gizle' : 'Şifreyi Göster'}
         </button>
         {error && <p className="error-text">{error}</p>}
         {fieldErrors.length > 0 && (
@@ -98,11 +76,9 @@ export default function LoginPage() {
             ))}
           </ul>
         )}
-        <button type="submit" disabled={submitting}>
-          {submitting ? 'Giris yapiliyor...' : 'Giris Yap'}
-        </button>
+        <button type="submit" disabled={submitting}>{submitting ? 'Giriş yapılıyor...' : 'Giriş Yap'}</button>
       </form>
-      <p>Hesabin yok mu? <Link to="/register">Kayit Ol</Link></p>
+      <p>Hesabın yok mu? <Link to="/register">Kayıt Ol</Link></p>
     </section>
   );
 }

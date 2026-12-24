@@ -2,6 +2,15 @@
 
 Node.js/Express, Sequelize (MySQL), Redis ve React/Vite ile geliştirilmiş tam yığın yemek tarifi platformu.
 
+## Özellikler
+
+- Tarif listeleme, arama, kategori filtresi ve sayfalama
+- En çok okunan tarifler ve favoriler (tarayıcıda saklanır)
+- Tarif detayında adım adım anlatım ve malzeme miktarı çarpanı (½x, 2x, 3x)
+- Kayıt / giriş (JWT), tarif ekleme, düzenleme, silme
+- Yorum ve puanlama
+- Telefona uyumlu tasarım
+
 ## Teknolojiler
 
 - **Backend:** Node.js, Express, Sequelize ORM, MySQL, Redis (Cache-Aside), JWT kimlik doğrulama, Jest & Supertest
@@ -15,7 +24,7 @@ Node.js/Express, Sequelize (MySQL), Redis ve React/Vite ile geliştirilmiş tam 
    - `frontend`: `npm install`
 2. Ortam değişkenlerini hazırlayın:
    - `backend/.env.example` dosyasını `backend/.env` olarak kopyalayıp MySQL ve Redis bilgilerini girin.
-   - `frontend/.env.example` dosyasını `frontend/.env` olarak kopyalayın (varsayılan API/port ayarlarını backend ile aynı tutun; teslim öncesi `PORT` tutarsızlığını kontrol edin).
+   - `frontend/.env.example` dosyasını `frontend/.env` olarak kopyalayın (varsayılan API/port ayarlarını backend ile aynı tutun).
 3. Veritabanı ve önbellek servislerini başlatın:
    - MySQL'de `backend/database/schema.sql` dosyasını çalıştırın.
    - Redis servisini ayağa kaldırın.
@@ -35,6 +44,10 @@ Node.js/Express, Sequelize (MySQL), Redis ve React/Vite ile geliştirilmiş tam 
 ## Ekran Görüntüleri
 
 Ekran görüntüleri henüz depoya eklenmedi; teslim öncesi `docs/screenshots/` altına alınıp bağlantıları eklenecektir.
+
+## Fotoğraflar
+
+Tarif fotoğraflarının çoğu Wikimedia Commons'tan alınmıştır. Bağlantılar `frontend/public/images/tarifler/KAYNAKLAR.txt` dosyasındadır.
 
 ## Yapay Zekâ Kullanım Açıklaması
 
