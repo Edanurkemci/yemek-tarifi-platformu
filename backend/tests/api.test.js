@@ -61,7 +61,7 @@ describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
       .post('/api/auth/login')
       .send({
         email: 'eda.sef@example.com',
-        password: 'Tarif1234!',
+        password: process.env.SEED_PASSWORD,
       });
 
     expect([200, 201]).toContain(res.statusCode);
@@ -186,7 +186,7 @@ describe('Yemek Tarifi Platformu API Integration Tests (Expanded)', () => {
 
     const loginRes = await request(app)
       .post('/api/auth/login')
-      .send({ email: process.env.TEST_USER_EMAIL || 'eda.sef@example.com', password: process.env.TEST_USER_PASSWORD || 'Tarif1234!' });
+      .send({ email: process.env.TEST_USER_EMAIL || 'eda.sef@example.com', password: process.env.TEST_USER_PASSWORD || process.env.SEED_PASSWORD });
 
     expect(loginRes.status).toBe(200);
     expect(loginRes.body?.token).toBeTruthy();

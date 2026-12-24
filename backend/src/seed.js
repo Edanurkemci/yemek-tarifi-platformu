@@ -8,7 +8,7 @@ async function seed() {
     await sequelize.authenticate();
     await sequelize.sync();
 
-    const defaultPasswordHash = await bcrypt.hash('Tarif1234!', 10);
+    const defaultPasswordHash = await bcrypt.hash(process.env.SEED_PASSWORD, 10);
 
     const [chefEda] = await User.findOrCreate({
       where: { email: 'eda.sef@example.com' },
@@ -129,6 +129,25 @@ async function seed() {
           userId: item.comment.userId,
           body: item.comment.body,
           rating: item.comment.rating,
+        });
+      }
+    }
+
+    for (const item of require('./seed-data.json')) {
+      const { ingredients, ...fields } = item;
+      const [recipe, created] = await Recipe.findOrCreate({
+        where: { title: item.title },
+        defaults: { ...fields, userId: chefEda.id },
+      });
+      if (!created) continue;
+      for (const ing of ingredients) {
+        const [ingredient] = await Ingredient.findOrCreate({
+          where: { name: ing.name },
+          defaults: { name: ing.name, defaultUnit: ing.unit },
+        });
+        await RecipeIngredient.findOrCreate({
+          where: { recipeId: recipe.id, ingredientId: ingredient.id },
+          defaults: { recipeId: recipe.id, ingredientId: ingredient.id, quantity: ing.quantity },
         });
       }
     }

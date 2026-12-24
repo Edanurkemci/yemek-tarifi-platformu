@@ -1,0 +1,1303 @@
+[
+  {
+    "title": "Mercimek Corbasi",
+    "description": "Klasik sicak baslangic",
+    "instructions": "Malzemeleri kavurup haslayin.",
+    "prepTimeMinutes": 30,
+    "category": "Çorba",
+    "ingredients": [
+      {
+        "name": "Kirmizi Mercimek",
+        "unit": "su bardagi",
+        "quantity": "1.5 su bardagi"
+      }
+    ]
+  },
+  {
+    "title": "Kremali Mantarli Makarna",
+    "description": "20 dakikada hazirlanan pratik ve doyurucu aksam yemegi.",
+    "instructions": "Makarnayi haslayin. Mantarlari tereyaginda soteleyip krema ve baharatlari ekleyin, makarna ile harmanlayin.",
+    "prepTimeMinutes": 20,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Penne Makarna",
+        "unit": "paket",
+        "quantity": "1 paket"
+      },
+      {
+        "name": "Kultur Mantari",
+        "unit": "gram",
+        "quantity": "300 gram"
+      },
+      {
+        "name": "Sivi Krema",
+        "unit": "ml",
+        "quantity": "200 ml"
+      }
+    ]
+  },
+  {
+    "title": "Firin Sutlac",
+    "description": "Uzeri nar gibi kizarmis geleneksel sutlu tatli.",
+    "instructions": "Pirinci haslayip sut ve sekerle pisirin. Nisasta ekleyip kivam aldirin, guveclere paylastirip firinda kizartin.",
+    "prepTimeMinutes": 45,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Sut",
+        "unit": "litre",
+        "quantity": "1 litre"
+      },
+      {
+        "name": "Baldo Pirinc",
+        "unit": "cay bardagi",
+        "quantity": "1 cay bardagi"
+      },
+      {
+        "name": "Toz Seker",
+        "unit": "su bardagi",
+        "quantity": "1 su bardagi"
+      }
+    ]
+  },
+  {
+    "title": "Zeytinyagli Enginar",
+    "description": "Hafif ve ferahlatan Ege usulu zeytinyagli.",
+    "instructions": "Enginar canaklarini limonlu suda bekletin. Garniturleri soteleyip enginarlarin uzerine yerlestirin ve kisik ateste pisirin.",
+    "prepTimeMinutes": 35,
+    "category": "Zeytinyağlı",
+    "ingredients": [
+      {
+        "name": "Canak Enginar",
+        "unit": "adet",
+        "quantity": "4 adet"
+      },
+      {
+        "name": "Zeytinyagi",
+        "unit": "cay bardagi",
+        "quantity": "1 cay bardagi"
+      },
+      {
+        "name": "Limon",
+        "unit": "adet",
+        "quantity": "1 adet"
+      }
+    ]
+  },
+  {
+    "title": "Menemen",
+    "description": "Kahvaltilarin vazgecilmez klasik lezzeti.",
+    "instructions": "Biberleri zeytinyaginda kavurun, kabugu soyulmus domatesleri ekleyip suyunu cektirin, yumurtalari kirip karistirin.",
+    "prepTimeMinutes": 15,
+    "category": "Kahvaltı",
+    "ingredients": [
+      {
+        "name": "Yumurta",
+        "unit": "adet",
+        "quantity": "3 adet"
+      },
+      {
+        "name": "Domates",
+        "unit": "adet",
+        "quantity": "3 adet"
+      },
+      {
+        "name": "Yesil Biber",
+        "unit": "adet",
+        "quantity": "2 adet"
+      }
+    ]
+  },
+  {
+    "title": "Karniyarik",
+    "description": "Kiyma harciyla doldurulmus firinda kizarmis patlican yemegi.",
+    "instructions": "Patlicanlari kizartin, kiymali harci ekleyip salcali sosla firinlayin.",
+    "prepTimeMinutes": 50,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Ispanakli Borek",
+    "description": "Citir yufka ve taze ispanakli ic harcla hazirlanan firin boregi.",
+    "instructions": "Ispanagi soteleyip yufkalara sarin, uzerine yumurta surup pisirin.",
+    "prepTimeMinutes": 40,
+    "category": "Hamur İşi",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Humus",
+    "description": "Tahin, limon, sarimsak ve zeytinyagi ile kivamli nohut mezesi.",
+    "instructions": "Haslanmis nohutu tahin, limon suyu ve zeytinyagi ile puruzsuz cekin.",
+    "prepTimeMinutes": 15,
+    "category": "Meze",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Revani",
+    "description": "Portakal aromali serbetiyle tam kivaminda geleneksel tatli.",
+    "instructions": "Kek harcini pisirip sogumus serbetle bulusturun.",
+    "prepTimeMinutes": 45,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Hünkar Beğendi",
+    "description": "Közlenmiş patlıcan beğendi yatağında sunulan dana kuşbaşı.",
+    "instructions": "Patlıcanları közleyip un ve tereyağı ile beğendi yapın. Ayrı tavada mühürlediğiniz etleri domates ve salçayla pişirip beğendinin üzerine alın.",
+    "prepTimeMinutes": 55,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Tavuk Sote",
+    "description": "Biber, domates ve kekik ile sotelenmiş yumuşak tavuk göğsü.",
+    "instructions": "Küp doğranmış tavukları yüksek ateşte mühürleyin. Soğan, biber ve domatesi ekleyip baharatlarla suyunu çekene kadar pişirin.",
+    "prepTimeMinutes": 30,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "İzmir Köfte",
+    "description": "Fırında patates ve domates sosuyla pişen klasik köfte.",
+    "instructions": "Baharatlı köfteleri şekillendirip hafif kızartın. Dilimlenmiş patateslerle tepsiye dizip salçalı sos ekleyerek fırınlayın.",
+    "prepTimeMinutes": 45,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Fırında Somon",
+    "description": "Limon, sarımsak ve dereotuyla fırınlanmış yağlı somon.",
+    "instructions": "Somon dilimlerini zeytinyağı, limon kabuğu, sarımsak ve tuz ile marine edin. 200 derecede 18-20 dakika pişirin.",
+    "prepTimeMinutes": 25,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Kuru Fasulye",
+    "description": "Tereyağı ve biber salçasıyla ağır ağır pişen geleneksel yemek.",
+    "instructions": "Bir gece önceden ıslatılmış fasulyeleri haşlayın. Soğan ve salçayı kavurup sıcak suyla yumuşayana kadar pişirin.",
+    "prepTimeMinutes": 60,
+    "category": "Ana Yemek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Trileçe",
+    "description": "Karamel soslu ve hafif sütlü şerbetli kek tatlısı.",
+    "instructions": "Yumuşak pandispanyayı üç sütlü karışımla ıslatın. Üzerine çırpılmış krema ve soğumuş karamel sos döküp buzdolabında dinlendirin.",
+    "prepTimeMinutes": 45,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Kazandibi",
+    "description": "Altı hafif karamelize edilmiş kıvamlı sütlü tatlı.",
+    "instructions": "Süt, nişasta, pirinç unu ve şekeri koyulaşana kadar pişirin. Yağlanmış tepside tabanını yakarak soğumaya bırakın ve rulo sarın.",
+    "prepTimeMinutes": 40,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Mozaik Pasta",
+    "description": "Bisküvi, kakao ve tereyağı ile pratik soğuk pasta.",
+    "instructions": "Eritilmiş tereyağı, süt, kakao ve pudra şekerini karıştırın. Kırılmış bisküvilerle harmanlayıp streç filmle şekil verin.",
+    "prepTimeMinutes": 20,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "İrmik Helvası",
+    "description": "Kavrulmuş çam fıstıklı ve tarçınlı geleneksel tatlı.",
+    "instructions": "Tereyağında fıstık ve irmiği rengi dönene kadar kavurun. Sıcak süt-şeker şerbetini ekleyip demlendirerek servis edin.",
+    "prepTimeMinutes": 25,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "San Sebastian Cheesecake",
+    "description": "Yüksek ısıda dışı karamelize, içi akışkan fırın tatlısı.",
+    "instructions": "Labne, krema, şeker ve yumurtayı pürüzsüz çırpın. Yağlı kağıt serili kalıpta 230 derecede üzeri kızarana kadar pişirin.",
+    "prepTimeMinutes": 50,
+    "category": "Tatlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Ezogelin Çorbası",
+    "description": "Nane, pul biber ve domatesli yöresel başlangıç çorbası.",
+    "instructions": "Kırmızı mercimek, pirinç, bulgur ve salçayı birlikte pişirin. Üzerine tereyağlı nane ve pul biber sosu gezdirin.",
+    "prepTimeMinutes": 35,
+    "category": "Çorba",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Yayla Çorbası",
+    "description": "Yoğurt, pirinç ve kuru naneli ferahlatıcı çorba.",
+    "instructions": "Pirinçleri suyla haşlayın. Yoğurt, un ve yumurta sarısından hazırladığınız terbiyeyi ılıştırarak ekleyip kaynayana kadar karıştırın.",
+    "prepTimeMinutes": 30,
+    "category": "Çorba",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Domates Çorbası",
+    "description": "Közlenmiş domates ve rendelenmiş kaşarlı klasik çorba.",
+    "instructions": "Domates, soğan ve sarımsağı kavurup unla kıvam verin. Blenderdan geçirip sıcak servis edin.",
+    "prepTimeMinutes": 30,
+    "category": "Çorba",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Şehriye Çorbası",
+    "description": "Et suyu ve maydanozla hazırlanan hafif arpa şehriyeli çorba.",
+    "instructions": "Salça ve tereyağını kavurup et suyu ekleyin. Şehriyeleri ekleyip yumuşayana kadar pişirin.",
+    "prepTimeMinutes": 20,
+    "category": "Çorba",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Tarhana Çorbası",
+    "description": "Sarımsaklı ve salçalı geleneksel kış çorbası.",
+    "instructions": "Toz veya ufalanmış tarhanayı soğuk suda açın. Salça ve tereyağı eşliğinde sürekli karıştırarak pişirin.",
+    "prepTimeMinutes": 25,
+    "category": "Çorba",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Su Böreği",
+    "description": "Haşlanmış yufka katmanları ve peynirli tepsi böreği.",
+    "instructions": "Yufkaları kaynar suda haşlayıp soğuk suya şoklayın. Tereyağı ve beyaz peynirle kat kat dizip fırınlayın.",
+    "prepTimeMinutes": 65,
+    "category": "Hamur İşi",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Patatesli Poğaça",
+    "description": "Yumuşak mayalı hamurlu, baharatlı patates dolgulu poğaça.",
+    "instructions": "Mayalı hamuru ikiye katlanana kadar dinlendirin. Haşlanmış patates harcıyla doldurup yumurta sarısı sürerek pişirin.",
+    "prepTimeMinutes": 45,
+    "category": "Hamur İşi",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Lahmacun",
+    "description": "İnce açılmış hamur üzerinde kıymalı ve sebzeli harç.",
+    "instructions": "Kıyma, kapya biber, maydanoz ve baharatları yoğurun. İnce açtığınız hamurun üzerine yayıp yüksek ısıda pişirin.",
+    "prepTimeMinutes": 40,
+    "category": "Hamur İşi",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Peynirli Açma",
+    "description": "Tel tel ayrılan yumuşak katmanlı tuzlu hamur işi.",
+    "instructions": "Süt, maya ve yağla yoğrulan hamuru şeritler halinde burup tepsi mayasına bırakın. Fırında altın rengi alana kadar pişirin.",
+    "prepTimeMinutes": 50,
+    "category": "Hamur İşi",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Kıymalı Pide",
+    "description": "Kenarları kıtır, içi sulu geleneksel fırın pidesi.",
+    "instructions": "Mayalı hamuru oval açıp kıymalı harçla doldurun. Kenarlarını kıvırıp tereyağı sürerek pişirin.",
+    "prepTimeMinutes": 45,
+    "category": "Hamur İşi",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Haydari",
+    "description": "Süzme yoğurt, sarımsak, dereotu ve kuru naneli meze.",
+    "instructions": "Süzme yoğurdu ezilmiş sarımsak ve zeytinyağıyla çırpın. Dereotu ve nane ekleyerek soğuk servis edin.",
+    "prepTimeMinutes": 10,
+    "category": "Meze",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Muhammara",
+    "description": "Kapya biber, ceviz ve nar ekşili yoğun meze.",
+    "instructions": "Közlenmiş biber, ceviz, galeta unu ve nar ekşisini robotra çekin. Üzerine zeytinyağı gezdirin.",
+    "prepTimeMinutes": 15,
+    "category": "Meze",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Atom",
+    "description": "Süzme yoğurt üzerinde kızdırılmış acı biberli meze.",
+    "instructions": "Süzme yoğurdu tabağa yayın. Tereyağında kavrulmuş kurutulmuş acı biber ve sarımsağı üzerine dökün.",
+    "prepTimeMinutes": 10,
+    "category": "Meze",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Babagannuş",
+    "description": "Közlenmiş patlıcan, tahin ve limonlu aromatik meze.",
+    "instructions": "Közlenmiş patlıcanları ince kıyıp tahin, limon suyu ve sarımsakla karıştırın.",
+    "prepTimeMinutes": 20,
+    "category": "Meze",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Fava",
+    "description": "Bakla, dereotu ve zeytinyağı ile hazırlanan pürüzsüz meze.",
+    "instructions": "Kuru baklayı soğan ve zeytinyağıyla yumuşayana kadar pişirin. Blenderdan geçirip kalıpta soğutun.",
+    "prepTimeMinutes": 40,
+    "category": "Meze",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Zeytinyağlı Yaprak Sarma",
+    "description": "Limonlu, pirinçli ve kuş üzümlü asma yaprağı sarması.",
+    "instructions": "Soğan, pirinç, dereotu ve baharatlarla iç hazırlayın. Yapraklara sarıp zeytinyağı ve limon dilimleriyle ağır pişirin.",
+    "prepTimeMinutes": 60,
+    "category": "Zeytinyağlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Zeytinyağlı Taze Fasulye",
+    "description": "Domates ve sarımsakla kısık ateşte pişen yaz yemeği.",
+    "instructions": "Ayıklanmış fasulyeleri soğan ve domatesle tencereye alın. Zeytinyağı ekleyip kendi suyunda yumuşatın.",
+    "prepTimeMinutes": 40,
+    "category": "Zeytinyağlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Zeytinyağlı Barbunya",
+    "description": "Havuç ve patatesli, soğuk servis edilen klasik tarif.",
+    "instructions": "Barbunyaları doğranmış havuç, patates ve sarımsakla tencereye dizin. Zeytinyağı ve tuz ekleyip pişirin.",
+    "prepTimeMinutes": 50,
+    "category": "Zeytinyağlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Zeytinyağlı Kabak Çiçeği Dolması",
+    "description": "Otlu ve pirinçli harçla doldurulmuş narin dolma.",
+    "instructions": "Temizlenmiş kabak çiçeklerini pirinçli içle gevşekçe doldurun. Kısık ateşte zeytinyağı ve limonla pişirin.",
+    "prepTimeMinutes": 35,
+    "category": "Zeytinyağlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Zeytinyağlı Pırasa",
+    "description": "Havuç ve limon suyu ile dengelenmiş hafif sebze yemeği.",
+    "instructions": "Dilimlenen pırasa ve havuçları pirinçle birlikte zeytinyağında yumuşayana kadar pişirin.",
+    "prepTimeMinutes": 35,
+    "category": "Zeytinyağlı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Sucuklu Yumurta",
+    "description": "Dilimlenmiş kasap sucuğu ile tavada pişen klasik kahvaltılık.",
+    "instructions": "Sucukları yağını bırakana kadar kavurun. Üzerine yumurtaları kırıp beyazları pişene kadar bekleyin.",
+    "prepTimeMinutes": 10,
+    "category": "Kahvaltı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Peynirli Omlet",
+    "description": "Tereyağında çırpılmış, taze otlu yumuşak omlet.",
+    "instructions": "Yumurtaları süt ve tuzla çırpın. Tavada tereyağını eritip karışımı dökün, peynir ekleyip katlayın.",
+    "prepTimeMinutes": 10,
+    "category": "Kahvaltı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Simit Tabağı",
+    "description": "Taze simit, beyaz peynir, zeytin ve domatesli kahvaltı.",
+    "instructions": "Sıcak simitleri kahvaltılık peynir, zeytin, domates ve salatalık eşliğinde servis edin.",
+    "prepTimeMinutes": 10,
+    "category": "Kahvaltı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Krep",
+    "description": "İnce dökülmüş, bal veya reçelle sunulan kahvaltı krepi.",
+    "instructions": "Un, süt, yumurta ve bir tutam tuzu pürüzsüz çırpın. Yapışmaz tavada arkalı önlü pişirin.",
+    "prepTimeMinutes": 20,
+    "category": "Kahvaltı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Patatesli Yumurta",
+    "description": "Küp doğranmış patates ve baharatlarla doyurucu tava.",
+    "instructions": "Patatesleri altın rengi alana kadar kavurun. Yumurtaları ekleyip karıştırarak veya göz göz pişirin.",
+    "prepTimeMinutes": 20,
+    "category": "Kahvaltı",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Çoban Salata",
+    "description": "İnce doğranmış domates, salatalık, biber ve zeytinyağlı klasik salata.",
+    "instructions": "Domates, salatalık, sivri biber, soğan ve maydanozu küp doğrayın. Zeytinyağı, limon suyu, sumak ve tuzla karıştırıp servis edin.",
+    "prepTimeMinutes": 12,
+    "category": "Salata",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Mevsim Salata",
+    "description": "Marul, havuç ve mor lahanayla hazırlanan ferah yan tabak.",
+    "instructions": "Marulları elinizle parçalayın, havuç ve mor lahanayı rendeleyin. Zeytinyağı ve nar ekşisiyle harmanlayın.",
+    "prepTimeMinutes": 10,
+    "category": "Salata",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Sezar Salata",
+    "description": "Kıtır kruton, parmesan ve kremalı soslu doyurucu salata.",
+    "instructions": "Izgara tavuk dilimlerini marul, sarımsaklı kruton ve rendelenmiş parmesan ile buluşturup Sezar sos gezdirin.",
+    "prepTimeMinutes": 20,
+    "category": "Salata",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Gavurdağı Salata",
+    "description": "Ceviz, nar ekşisi ve ince kıyılmış domatesli yöresel salata.",
+    "instructions": "Domates, salatalık, soğan ve maydanozu çok ince doğrayın. Kırılmış ceviz, zeytinyağı ve nar ekşisiyle karıştırın.",
+    "prepTimeMinutes": 15,
+    "category": "Salata",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Kısır Salata",
+    "description": "Limonlu, nar ekşili ve bol yeşillikli ince bulgur salatası.",
+    "instructions": "İnce bulguru sıcak suyla şişirin. Salça, zeytinyağı, limon suyu, taze soğan ve maydanozla yoğurarak karıştırın.",
+    "prepTimeMinutes": 25,
+    "category": "Salata",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Ev Yapımı Limonata",
+    "description": "Taze limon, nane ve hafif şekerli ferahlatıcı içecek.",
+    "instructions": "Limon kabuklarını şekerle ovup limon suyu ve soğuk suyla karıştırın. Nane yaprakları ve buzla servis edin.",
+    "prepTimeMinutes": 15,
+    "category": "İçecek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Köpüklü Ayran",
+    "description": "Yoğurt, soğuk su ve tuzla hazırlanan geleneksel içecek.",
+    "instructions": "Süzme veya ev yoğurdunu soğuk su ve tuzla blenderda veya çırpıcıyla köpürene kadar çırpıp soğuk servis edin.",
+    "prepTimeMinutes": 5,
+    "category": "İçecek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Soğuk Hibiskus Çayı",
+    "description": "Ekşi-tatlı aromalı, tarçınlı ve buzlu bitki içeceği.",
+    "instructions": "Hibiskus yapraklarını sıcak suda 8-10 dakika demleyip süzün. Tarçın çubuğu ve limon dilimleriyle soğutarak servis edin.",
+    "prepTimeMinutes": 12,
+    "category": "İçecek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Naneli Ayranlı Şalgam",
+    "description": "Baharatlı ve ferahlatıcı alternatif soğuk içecek.",
+    "instructions": "Soğuk şalgam suyunu bardaklara paylaştırın, üzerine ince kıyılmış taze nane ve buz ekleyip servis edin.",
+    "prepTimeMinutes": 5,
+    "category": "İçecek",
+    "ingredients": [
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  },
+  {
+    "title": "Çilekli Milkshake",
+    "description": "Çilek, süt ve vanilyalı dondurmayla kıvamlı içecek.",
+    "instructions": "Dondurulmuş çilek, soğuk süt ve vanilyalı dondurmayı pürüzsüz olana kadar çekip bekletmeden servis edin.",
+    "prepTimeMinutes": 8,
+    "category": "İçecek",
+    "ingredients": [
+      {
+        "name": "Sut",
+        "unit": "litre",
+        "quantity": "1 su bardağı"
+      },
+      {
+        "name": "Çilek",
+        "unit": "adet",
+        "quantity": "1 su bardağı"
+      },
+      {
+        "name": "Vanilyalı Dondurma",
+        "unit": "adet",
+        "quantity": "2 top"
+      },
+      {
+        "name": "Su",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Tuz",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      },
+      {
+        "name": "Zeytinyağı",
+        "unit": "adet",
+        "quantity": "Göz kararı"
+      }
+    ]
+  }
+]

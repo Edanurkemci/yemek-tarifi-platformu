@@ -65,8 +65,13 @@ async function listRecipes(req, res, next) {
       ];
     }
 
-    const recipes = await Recipe.findAll({
+    const pageSize = Math.min(Math.max(parseInt(limit, 10) || 0, 0), 100);
+    const pageNo = Math.max(parseInt(page, 10) || 1, 1);
+
+    const { rows: recipes, count } = await Recipe.findAndCountAll({
       where,
+      distinct: true,
+      ...(pageSize ? { limit: pageSize, offset: (pageNo - 1) * pageSize } : {}),
       include: [
         { model: User, as: 'author', attributes: ['id', 'name'] },
         {
@@ -76,9 +81,10 @@ async function listRecipes(req, res, next) {
           through: { attributes: ['quantity'] },
         },
       ],
-      order: [['createdAt', 'DESC']],
+      order: [['createdAt', 'DESC'], ['id', 'DESC']],
     });
-    return res.json({ source: 'database', recipes });
+    const totalPages = pageSize ? Math.max(Math.ceil(count / pageSize), 1) : 1;
+    return res.json({ source: 'database', recipes, total: count, page: pageNo, totalPages });
   } catch (err) {
     return next(err);
   }
@@ -312,7 +318,7 @@ async function deleteRecipe(req, res, next) {
     await recipe.destroy();
     await invalidateRecipeCaches(recipeId);
 
-    return res.json({ message: 'Tarif silindi.' });
+    return res.status(204).end();
   } catch (err) {
     return next(err);
   }
