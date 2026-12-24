@@ -41,10 +41,6 @@ Node.js/Express, Sequelize (MySQL), Redis ve React/Vite ile geliştirilmiş tam 
 
 - Yerel seed/test hesabı için `backend/src` ve `backend/database` altındaki auth/seed kayıtlarını kullanın; gerçek şifreleri depoya eklemeyin.
 
-## Ekran Görüntüleri
-
-Ekran görüntüleri henüz depoya eklenmedi; teslim öncesi `docs/screenshots/` altına alınıp bağlantıları eklenecektir.
-
 ## Fotoğraflar
 
 Tarif fotoğraflarının çoğu Wikimedia Commons'tan alınmıştır. Bağlantılar `frontend/public/images/tarifler/KAYNAKLAR.txt` dosyasındadır.
@@ -52,3 +48,12 @@ Tarif fotoğraflarının çoğu Wikimedia Commons'tan alınmıştır. Bağlantı
 ## Yapay Zekâ Kullanım Açıklaması
 
 Bu projenin geliştirme, test yazımı, hata ayıklama ve dokümantasyon süreçlerinde yapay zekâ destekli araçlardan yararlanılmıştır. Üretilen kod, testler ve yapılandırmalar yerel ortamda çalıştırılıp gözden geçirilerek doğrulanmıştır.
+
+## Örnek Veri ve Sayfalama
+
+- `backend/.env` içine `SEED_PASSWORD` yazıp `cd backend && node src/seed.js` komutunu çalıştırın.
+- Sayfalama: `GET /api/recipes?page=1&limit=12`
+
+## Deneme Verisi
+
+Uygulamadaki yorum ve puanların bir kısmı deneme amaçlı örnek veridir, gerçek kullanıcı görüşü değildir.
