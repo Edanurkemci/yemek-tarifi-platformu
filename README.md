@@ -39,7 +39,10 @@ Node.js/Express, Sequelize (MySQL), Redis ve React/Vite ile geliştirilmiş tam 
 
 ## Örnek Kullanıcı Bilgileri
 
-- Yerel seed/test hesabı için `backend/src` ve `backend/database` altındaki auth/seed kayıtlarını kullanın; gerçek şifreleri depoya eklemeyin.
+`backend/.env` içine `SEED_PASSWORD=Ornek123!` yazıp `node src/seed.js` çalıştırın.
+
+- Yönetici: `eda.sef@example.com` / `Ornek123!`
+- Kullanıcı: `mert.gurme@example.com` / `Ornek123!`
 
 ## Fotoğraflar
 
@@ -57,3 +60,14 @@ Bu projenin geliştirme, test yazımı, hata ayıklama ve dokümantasyon süreç
 ## Deneme Verisi
 
 Uygulamadaki yorum ve puanların bir kısmı deneme amaçlı örnek veridir, gerçek kullanıcı görüşü değildir.
+
+## Ekran Görüntüleri
+
+![liste](docs/screenshots/liste.png)
+
+![detay](docs/screenshots/detay.png)
+
+![giris](docs/screenshots/giris.png)
+
+![kayit](docs/screenshots/kayit.png)
+
