@@ -40,7 +40,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     setUnauthorizedHandler(() => {
       persistSession(null, null);
-      setSessionMessage('Oturum sureniz doldu. Lutfen tekrar giris yapin.');
+      setSessionMessage('Oturum süreniz doldu. Lütfen tekrar giriş yapın.');
     });
     return () => setUnauthorizedHandler(null);
   }, [persistSession]);
@@ -78,7 +78,7 @@ export function AuthProvider({ children }) {
       } catch {
         if (active) {
           persistSession(null, null);
-          setSessionMessage('Oturum sureniz doldu veya gecersiz. Lutfen tekrar giris yapin.');
+          setSessionMessage('Oturum süreniz doldu veya geçersiz. Lütfen tekrar giriş yapın.');
         }
       } finally {
         if (active) setLoading(false);
