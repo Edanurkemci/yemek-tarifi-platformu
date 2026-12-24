@@ -1,3 +1,4 @@
+import { getRecipeImage } from '../utils/recipeImage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../api/client';
@@ -200,6 +201,7 @@ export default function HomePage() {
       <div className="recipe-grid">
         {visibleRecipes.map((recipe) => (
           <article key={recipe.id} className="recipe-card">
+          <img src={getRecipeImage(recipe)} alt={recipe.title} className="recipe-thumb" loading="lazy" />
             <div className="recipe-meta">
               {recipe.category && <span className="badge">{recipe.category}</span>}
               {recipe.prepTimeMinutes ? <span>{recipe.prepTimeMinutes} dk</span> : null}

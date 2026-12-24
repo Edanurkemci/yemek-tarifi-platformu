@@ -1,3 +1,4 @@
+import { getRecipeImage } from '../utils/recipeImage';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../api/client';
@@ -109,7 +110,8 @@ export default function RecipeDetailPage() {
       <div className="detail-header">
         <div>
           <Link to="/" className="back-link">← Tariflere Don</Link>
-          <h1>{recipe.title}</h1>
+          <img src={getRecipeImage(recipe)} alt={recipe.title} className="recipe-detail-cover" />
+        <h1>{recipe.title}</h1>
           <p className="muted-text">
             {recipe.author?.name ? `${recipe.author.name} • ` : ''}
             {recipe.category || 'Genel'} • {recipe.prepTimeMinutes || 0} dk •{' '}
