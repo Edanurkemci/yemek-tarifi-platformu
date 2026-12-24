@@ -21,6 +21,7 @@ export default function HomePage() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -32,9 +33,14 @@ export default function HomePage() {
         const params = new URLSearchParams();
         if (activeTab === 'all' && search.trim()) params.set('q', search.trim());
         if (activeTab === 'all' && category !== 'all') params.set('category', category);
+        if (activeTab === 'all') {
+          params.set('page', page);
+          params.set('limit', PAGE_SIZE);
+        }
         const path = activeTab === 'popular' ? '/recipes/popular' : `/recipes?${params}`;
         const res = await apiRequest(path);
         if (cancelled) return;
+        setPageCount(res?.totalPages || 1);
         setRecipes(Array.isArray(res) ? res : res?.recipes || res?.data || []);
       } catch (err) {
         if (!cancelled) {
@@ -49,12 +55,12 @@ export default function HomePage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [activeTab, search, category]);
+  }, [activeTab, search, category, page]);
 
   const filtered = activeTab === 'favorites' ? recipes.filter((r) => favorites.includes(r.id)) : recipes;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const totalPages = activeTab === 'all' ? pageCount : Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const visible = activeTab === 'all' ? filtered : filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   function changeTab(tab) {
     if (tab === activeTab) return;
