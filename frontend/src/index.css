@@ -329,3 +329,30 @@ nav a[href*="giris"]:hover {
   margin-bottom: 20px;
   box-shadow: 0 8px 22px rgba(31, 36, 33, 0.08);
 }
+
+/* Tam görsel görünümü + dengeli çerçeve */
+.recipe-thumb {
+  width: 100% !important;
+  height: 164px !important;
+  padding: 6px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block;
+  background: #f6f3ee !important;
+  border-bottom: 1px solid var(--border);
+}
+
+.recipe-detail-cover {
+  width: 100% !important;
+  max-width: 560px !important;
+  height: 260px !important;
+  padding: 10px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #f6f3ee !important;
+  margin: 0 auto 18px;
+  display: block;
+  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.06);
+}

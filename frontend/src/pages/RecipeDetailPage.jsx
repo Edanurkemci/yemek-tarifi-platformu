@@ -1,8 +1,14 @@
-import { getRecipeImage } from '../utils/recipeImage';
+import { getRecipeImage, getRecipeFallbackSvg } from '../utils/recipeImage';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/useAuth';
+
+function toSteps(text = '') {
+  let parts = String(text).split(/\n+/).filter((p) => p.trim());
+  if (parts.length === 1) parts = parts[0].split(/(?<=\D[.!?])\s+/);
+  return parts.map((p) => p.replace(/^\s*\d+\s*[.)-]\s*/, '').trim()).filter(Boolean);
+}
 
 export default function RecipeDetailPage() {
   const { id } = useParams();
@@ -110,7 +116,7 @@ export default function RecipeDetailPage() {
       <div className="detail-header">
         <div>
           <Link to="/" className="back-link">← Tariflere Don</Link>
-          <img src={getRecipeImage(recipe)} alt={recipe.title} className="recipe-detail-cover" />
+          <img src={getRecipeImage(recipe)} alt={recipe.title} className="recipe-detail-cover"  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getRecipeFallbackSvg(recipe); }} />
         <h1>{recipe.title}</h1>
           <p className="muted-text">
             {recipe.author?.name ? `${recipe.author.name} • ` : ''}
@@ -159,7 +165,11 @@ export default function RecipeDetailPage() {
       )}
 
       <h2>Hazirlanis</h2>
-      <p className="instructions-text">{recipe.instructions}</p>
+      <ol className="instructions-text">
+        {toSteps(recipe.instructions).map((step, idx) => (
+          <li key={idx}>{step}</li>
+        ))}
+      </ol>
 
       <section className="comments-section">
         <h2>Yorumlar ve Puanlar {refreshing ? '(Guncelleniyor...)' : ''}</h2>

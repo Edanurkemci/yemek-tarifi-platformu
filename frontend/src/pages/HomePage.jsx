@@ -1,10 +1,10 @@
-import { getRecipeImage } from '../utils/recipeImage';
+import { getRecipeImage, getRecipeFallbackSvg } from '../utils/recipeImage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/useAuth';
 
-const BASE_CATEGORIES = ['Ana Yemek', 'Corba', 'Tatli', 'Salata', 'Kahvalti', 'Icecek'];
+const BASE_CATEGORIES = ['Ana Yemek', 'Çorba', 'Tatlı', 'Salata', 'Kahvaltı', 'İçecek', 'Hamur İşi', 'Meze', 'Zeytinyağlı'];
 
 export default function HomePage() {
   const { isAuthenticated } = useAuth();
@@ -201,7 +201,7 @@ export default function HomePage() {
       <div className="recipe-grid">
         {visibleRecipes.map((recipe) => (
           <article key={recipe.id} className="recipe-card">
-          <img src={getRecipeImage(recipe)} alt={recipe.title} className="recipe-thumb" loading="lazy" />
+          <img src={getRecipeImage(recipe)} alt={recipe.title} className="recipe-thumb" loading="lazy"  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getRecipeFallbackSvg(recipe); }} />
             <div className="recipe-meta">
               {recipe.category && <span className="badge">{recipe.category}</span>}
               {recipe.prepTimeMinutes ? <span>{recipe.prepTimeMinutes} dk</span> : null}
